@@ -1,15 +1,22 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Yash | Data Science Portfolio</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Yash's Data Science Portfolio - Python, SQL, Data Analysis and Machine Learning.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+
         * {
             margin: 0;
             padding: 0;
@@ -21,216 +28,325 @@
             font-family: 'Poppins', sans-serif;
             background: #0b1120;
             color: #ffffff;
+            line-height: 1.7;
         }
+
+        :root {
+            --primary: #38bdf8;
+            --background: #0b1120;
+            --card: #17243b;
+            --text: #cbd5e1;
+        }
+
+        /* NAVBAR */
 
         header {
             background: #111c33;
-            padding: 20px 8%;
+            padding: 18px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
+            border-bottom: 1px solid #263b5a;
         }
 
         .logo {
-            font-size: 24px;
-            font-weight: 700;
-            color: #38bdf8;
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
         }
 
         nav a {
             color: white;
             text-decoration: none;
-            margin-left: 22px;
             font-size: 14px;
+            transition: 0.3s;
         }
 
         nav a:hover {
-            color: #38bdf8;
+            color: var(--primary);
         }
+
+        /* COMMON SECTION */
 
         section {
-            padding: 85px 10%;
-        }
-
-        .hero {
-            min-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .hero h3 {
-            color: #38bdf8;
-            font-size: 20px;
-        }
-
-        .hero h1 {
-            font-size: 55px;
-            margin: 12px 0;
-        }
-
-        .hero h2 {
-            color: #94a3b8;
-            font-size: 28px;
-        }
-
-        .hero p {
-            color: #cbd5e1;
-            margin-top: 20px;
-            max-width: 600px;
-            line-height: 1.8;
-        }
-
-        .btn {
-            display: inline-block;
-            background: #38bdf8;
-            color: #07111f;
-            padding: 12px 25px;
-            margin-top: 25px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
+            padding: 90px 10%;
         }
 
         .section-title {
             font-size: 35px;
-            color: #38bdf8;
-            margin-bottom: 30px;
+            color: var(--primary);
+            margin-bottom: 35px;
+            text-align: center;
         }
 
-        .about p {
-            color: #cbd5e1;
-            line-height: 1.9;
+        /* HOME SECTION */
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
         }
 
-        .skills-container,
-        .projects-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 22px;
+        .hero-content {
+            flex: 1;
         }
 
-        .card {
-            background: #17243b;
-            padding: 25px;
-            border-radius: 12px;
-            border: 1px solid #263b5a;
+        .hero-content h3 {
+            color: var(--primary);
+            font-size: 21px;
+        }
+
+        .hero-content h1 {
+            font-size: 65px;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+
+        .hero-content h2 {
+            font-size: 27px;
+            color: #94a3b8;
+        }
+
+        .hero-content p {
+            color: var(--text);
+            max-width: 600px;
+            margin-top: 20px;
+        }
+
+        .profile-photo {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            object-position: center 25%;
+            border-radius: 50%;
+            border: 5px solid var(--primary);
+            box-shadow: 0 0 35px rgba(56, 189, 248, 0.3);
+            transition: 0.4s;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #07111f;
+            padding: 12px 27px;
+            margin-top: 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
             transition: 0.3s;
         }
 
-        .card:hover {
-            transform: translateY(-7px);
-            border-color: #38bdf8;
+        .btn:hover {
+            background: white;
+            transform: translateY(-4px);
         }
 
-        .card h3 {
-            color: #38bdf8;
-            margin-bottom: 12px;
+        /* ABOUT */
+
+        .about-box {
+            background: var(--card);
+            border: 1px solid #263b5a;
+            padding: 30px;
+            border-radius: 15px;
         }
 
-        .card p {
-            color: #cbd5e1;
-            line-height: 1.7;
+        .about-box p {
+            color: var(--text);
+            font-size: 16px;
+        }
+
+        /* SKILLS */
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 22px;
+        }
+
+        .skill-card {
+            background: var(--card);
+            border: 1px solid #263b5a;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .skill-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            color: var(--text);
             font-size: 14px;
         }
 
-        .education p {
-            color: #cbd5e1;
-            line-height: 2;
+        /* PROJECTS */
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
         }
 
-        .contact p {
-            color: #cbd5e1;
-            margin: 12px 0;
+        .project-card {
+            background: var(--card);
+            border: 1px solid #263b5a;
+            padding: 28px;
+            border-radius: 14px;
+            transition: 0.3s;
         }
 
-        .contact a {
-            color: #38bdf8;
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .project-card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: #263b5a;
+            color: var(--primary);
+            padding: 5px 12px;
+            margin-top: 15px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* EDUCATION */
+
+        .education-box {
+            background: var(--card);
+            border-left: 4px solid var(--primary);
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .education-box h3 {
+            color: var(--primary);
+        }
+
+        .education-box p {
+            color: var(--text);
+            margin-top: 8px;
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .contact-box p {
+            color: var(--text);
+            margin: 15px 0;
+        }
+
+        .contact-box a {
+            color: var(--primary);
             text-decoration: none;
         }
+
+        /* FOOTER */
 
         footer {
             background: #111c33;
             text-align: center;
             padding: 25px;
             color: #94a3b8;
+            border-top: 1px solid #263b5a;
         }
 
-.hero {
-    min-height: 85vh;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 50px;
-}
-
-.hero-content {
-    flex: 1;
-}
-
-.profile-photo {
-    width: 280px;
-    height: 280px;
-    object-fit: cover;
-    object-position: center 25%;
-    border-radius: 50%;
-    border: 5px solid #38bdf8;
-    box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
-}
-
-@media(max-width: 768px) {
-    .hero {
-        flex-direction: column-reverse;
-        justify-content: center;
-        text-align: center;
-    }
-
-    .profile-photo {
-        width: 210px;
-        height: 210px;
-    }
-}
+        /* RESPONSIVE DESIGN */
 
         @media(max-width: 768px) {
+
             header {
                 flex-direction: column;
                 gap: 15px;
             }
 
             nav {
-                display: flex;
                 flex-wrap: wrap;
                 justify-content: center;
-                gap: 12px;
-            }
-
-            nav a {
-                margin: 0;
-            }
-
-            .hero h1 {
-                font-size: 38px;
-            }
-
-            .hero h2 {
-                font-size: 22px;
+                gap: 15px;
             }
 
             section {
                 padding: 65px 7%;
             }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .hero-content h1 {
+                font-size: 45px;
+            }
+
+            .hero-content h2 {
+                font-size: 21px;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .profile-photo {
+                width: 220px;
+                height: 220px;
+            }
+
+            .section-title {
+                font-size: 29px;
+            }
         }
+
     </style>
+
 </head>
 
 <body>
 
-    <!-- Navigation -->
+    <!-- NAVIGATION BAR -->
+
     <header>
+
         <div class="logo">Yash.</div>
 
         <nav>
@@ -241,163 +357,250 @@
             <a href="#education">Education</a>
             <a href="#contact">Contact</a>
         </nav>
+
     </header>
 
-    <!-- Home -->
+
+    <!-- HOME SECTION -->
+
     <section class="hero" id="home">
 
-        <h3>Hello, I'm</h3>
+        <div class="hero-content">
 
-        <h1>Yash</h1>
+            <h3>Hello, I'm</h3>
 
-        <h2>Data Science Student</h2>
+            <h1>Yash</h1>
 
-        <p>
-            I am passionate about Data Science,
-            Data Analysis and Machine Learning.
-            I love learning new technologies and
-            solving real-world problems using data.
-        </p>
+            <h2>Data Science Student</h2>
 
-        <a href="#projects" class="btn">Explore My Projects</a>
+            <p>
+                I am passionate about Data Science,
+                Python, SQL and Data Analysis.
+
+                I enjoy learning new technologies
+                and exploring how data can help
+                solve real-world problems.
+            </p>
+
+            <a href="#projects" class="btn">
+                Explore My Projects
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="profile.jpg"
+                 alt="Yash Profile Photo"
+                 class="profile-photo">
+
+        </div>
 
     </section>
 
-    <!-- About -->
-    <section class="about" id="about">
+
+    <!-- ABOUT SECTION -->
+
+    <section id="about">
 
         <h2 class="section-title">About Me</h2>
 
-        <p>
-            Hello! My name is Yash. I am learning
-            Data Science and developing my skills
-            in Python, SQL, Data Analysis and
-            Data Visualization.
+        <div class="about-box">
 
-            My goal is to become a skilled
-            Data Scientist and work on real-world
-            data-driven projects.
-        </p>
+            <p>
+                Hello! My name is Yash.
+
+                I am learning Data Science and
+                developing my knowledge in
+                Python Programming, SQL,
+                Data Analysis and Statistics.
+
+                I am interested in understanding
+                data, finding useful insights
+                and solving business problems.
+
+                My goal is to build a career
+                in Data Science and continuously
+                improve my technical skills.
+            </p>
+
+        </div>
 
     </section>
 
-    <!-- Skills -->
+
+    <!-- SKILLS SECTION -->
+
     <section id="skills">
 
-        <h2 class="section-title">My Skills</h2>
+        <h2 class="section-title">Technical Skills</h2>
 
         <div class="skills-container">
 
-            <div class="card">
+            <div class="skill-card">
                 <h3>Python</h3>
-                <p>Python programming, Pandas and NumPy.</p>
+                <p>Python Programming, Data Types and Functions</p>
             </div>
 
-            <div class="card">
+            <div class="skill-card">
                 <h3>SQL</h3>
-                <p>MySQL, Queries, Joins, CTE and Window Functions.</p>
+                <p>MySQL, Joins, CTE and Window Functions</p>
             </div>
 
-            <div class="card">
+            <div class="skill-card">
                 <h3>Excel</h3>
-                <p>Data Cleaning, Formulas and Data Analysis.</p>
+                <p>Data Cleaning, Formulas and Analysis</p>
             </div>
 
-            <div class="card">
+            <div class="skill-card">
                 <h3>Power BI</h3>
-                <p>Data Visualization and Interactive Dashboards.</p>
+                <p>Data Visualization and Dashboards</p>
             </div>
 
-            <div class="card">
+            <div class="skill-card">
                 <h3>Statistics</h3>
-                <p>Descriptive Statistics and Probability.</p>
+                <p>Probability and Statistical Analysis</p>
             </div>
 
-            <div class="card">
+            <div class="skill-card">
                 <h3>Machine Learning</h3>
-                <p>Currently learning Machine Learning concepts.</p>
+                <p>Currently Learning ML Concepts</p>
             </div>
 
         </div>
 
     </section>
 
-    <!-- Projects -->
+
+    <!-- PROJECTS SECTION -->
+
     <section id="projects">
 
         <h2 class="section-title">My Projects</h2>
 
         <div class="projects-container">
 
-            <div class="card">
+            <div class="project-card">
+
                 <h3>Sales Data Analysis</h3>
+
                 <p>
-                    Analyzing sales data to discover
-                    business trends and insights using Python.
+                    Analyzing sales information
+                    to understand business trends
+                    and discover useful insights.
                 </p>
+
+                <span class="project-tag">Python</span>
+
             </div>
 
-            <div class="card">
+
+            <div class="project-card">
+
                 <h3>Employee Data Analysis</h3>
+
                 <p>
-                    Analyzing employee information,
-                    salaries and departments using SQL.
+                    Exploring employee information,
+                    salaries and departments
+                    using SQL queries.
                 </p>
+
+                <span class="project-tag">MySQL</span>
+
             </div>
 
-            <div class="card">
+
+            <div class="project-card">
+
                 <h3>Cricket Trend Analysis</h3>
+
                 <p>
                     Exploring cricket statistics,
-                    player performance and match trends.
+                    player performance
+                    and match trends.
                 </p>
+
+                <span class="project-tag">Data Analysis</span>
+
             </div>
 
         </div>
 
     </section>
 
-    <!-- Education -->
-    <section class="education" id="education">
 
-        <h2 class="section-title">Education</h2>
+    <!-- EDUCATION SECTION -->
 
-        <div class="card">
+    <section id="education">
+
+        <h2 class="section-title">Education & Learning</h2>
+
+        <div class="education-box">
+
             <h3>Data Science</h3>
+
             <p>
-                Currently learning Data Science,
-                Python, SQL and Data Analytics.
+                Currently learning Python,
+                SQL, Statistics,
+                Data Analysis and
+                Machine Learning concepts.
             </p>
+
         </div>
 
     </section>
 
-    <!-- Contact -->
-    <section class="contact" id="contact">
+
+    <!-- CONTACT SECTION -->
+
+    <section id="contact">
 
         <h2 class="section-title">Contact Me</h2>
 
-        <p>Email: your-email@gmail.com</p>
+        <div class="contact-box">
 
-        <p>
-            GitHub:
-            <a href="https://github.com/yash-932752">
-                My GitHub Profile
-            </a>
-        </p>
+            <p>
+                Email:
+                <a href="mailto:your-email@gmail.com">
+                    your-email@gmail.com
+                </a>
+            </p>
 
-        <p>
-            LinkedIn:
-            <a href="https://www.linkedin.com/">
-                Connect With Me
-            </a>
-        </p>
+            <p>
+                GitHub:
+                <a href="https://github.com/yash-932752"
+                   target="_blank">
+                    My GitHub Profile
+                </a>
+            </p>
+
+            <p>
+                LinkedIn:
+                <a href="https://www.linkedin.com/"
+                   target="_blank">
+                    My LinkedIn
+                </a>
+            </p>
+
+        </div>
 
     </section>
 
+
+    <!-- FOOTER -->
+
     <footer>
-        <p>© 2026 Yash | Data Science Portfolio</p>
+
+        <p>
+            © 2026 Yash | Data Science Portfolio
+        </p>
+
+        <p>
+            Built with HTML and CSS
+        </p>
+
     </footer>
 
 </body>
+
 </html>
